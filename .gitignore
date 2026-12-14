@@ -1,0 +1,15 @@
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.vscode/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# DuckDB & Large Local Data
+*.duckdb
+*.duckdb.wal
+*.zip
+._*

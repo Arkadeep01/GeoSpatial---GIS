@@ -1,0 +1,29 @@
+GEOPANDAS & GEOSPATIAL PYTHON NOTES (GeoSpatial-GIS)
+=======================================================
+
+1. GEOPANDAS
+GeoPandas is an open-source Python library built on top of pandas that extends tabular data workflows with spatial data types and operations. It lets you combine standard pandas filtering, grouping, and merging with vector geometry operations, CRS transformations, spatial joins, and geospatial file I/O.
+
+2. CORE DATA STRUCTURES & GEOMETRY ENGINE
+- GeoDataFrame: An extension of a pandas DataFrame that adds a dedicated geometry column (backed by Shapely/GEOS) alongside standard tabular columns and an index. It supports full pandas operations plus spatial joins (`gpd.sjoin`), overlays, and reading/writing vector formats.
+
+- GeoSeries: The column inside a GeoDataFrame that stores geometric objects (such as Point, LineString, Polygon, and MultiPolygon geometries, e.g., NYC boroughs or neighborhood polygons). You can call geometry attributes and methods directly on a GeoSeries, such as `.area`, `.length`, `.centroid`, `.boundary`, `.buffer()`, `.total_bounds`, `.x`, `.y`, and spatial predicates (`.intersects()`, `.contains()`, `.overlaps()`, `.crosses()`).
+
+- Shapely: The underlying Python computational geometry library (powered by GEOS) that represents and manipulates geometric objects in 2D space, supporting creation from coordinates or Well-Known Text (WKT), buffering, intersections, convex hulls, simplification, validity checks, and ring closure.
+
+3. COORDINATE REFERENCE SYSTEMS (CRS) & PROJECTIONS
+- CRS (Coordinate Reference System): Spatial metadata stored on a GeoDataFrame/GeoSeries that defines how coordinates map to locations on Earth.
+- Geographic CRS (e.g., EPSG:4326 / WGS 84): Uses latitude and longitude in degrees. Required for web maps (such as `.explore()`), many spatial indexing tools (like H3), and standard GeoJSON workflows, but unsuitable for direct Euclidean area or distance math in meters/feet.
+- Projected CRS (e.g., EPSG:3857 Web Mercator, or local projected systems like EPSG:2263 for NY Long Island feet): Projects coordinates onto a flat plane with linear units (meters or feet). Always reproject via `.to_crs(...)` before computing areas, lengths, or distances so units match your measurement goal (and keep matching CRS across layers before spatial joins). Use `.set_crs(..., allow_override=True)` only when metadata is missing or needs explicit override.
+
+4. FILE FORMATS & SPATIAL DATABASES
+- Vector File Formats: Read via `gpd.read_file(...)` and exported via `.to_file(...)` across formats such as Shapefiles (`.shp` plus companion `.dbf`, `.shx`, `.prj`, `.cpg` files), GeoJSON (`.geojson`), GeoPackage (`.gpkg`), and FlatGeobuf (`.fgb`).
+- GeoParquet & Parquet: Columnar storage with compression and partitioning (such as year/month partitions) for fast filtering and large geospatial datasets; avoid committing raw/oversized files (e.g., `*.zip`, `data/es_cn.parquet`, `*.duckdb`, `*.duckdb.wal`) to Git.
+- DuckDB Spatial & PostGIS: DuckDB with the `spatial` extension (`INSTALL spatial; LOAD spatial;`) enables fast analytical SQL queries—such as `ST_Read`, `ST_Point`, `ST_AsText`, `ST_Intersects`, and date filtering on large trip/boundary datasets (like NYC CitiBike trip data)—before converting results to pandas/GeoPandas via `.df()` and `gpd.GeoSeries.from_wkt(...)`. PostGIS (`sqlalchemy` + `gpd.read_postgis(...)`) provides server-side spatial SQL storage and querying.
+
+5. VISUALIZATION & SPATIAL INDEXING
+- Quick & Interactive Mapping: `.plot()` for static Matplotlib plots; `.explore()` (using `folium` and `mapclassify`) for quick interactive slippy maps in notebooks; `leafmap` for multi-layer interactive GIS workflows; and `lonboard` for high-performance rendering of larger GeoArrow/GeoParquet datasets.
+- Spatial Indexing & H3: Spatial indices speed up spatial joins across many geometries, while discrete global hexagonal grids (such as Uber H3) normalize spatial metrics across uniform cells and neighbor rings (`k`-ring) rather than irregular administrative boundaries alone.
+
+6. WORKFLOW & CAPSTONE CONNECTION
+- Practice Archive (`GeoSpatial-GIS`): Stores course practice notebooks (`GeoData.ipynb`, `GeoFunction.ipynb`, `GeoSpatialDB.ipynb`, `GeoSpatialFunctions.ipynb`, `VisuoGeo.ipynb`) and reference notes.

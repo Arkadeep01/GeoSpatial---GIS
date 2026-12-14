@@ -1,0 +1,2 @@
+data/es_cn.parquet filter=lfs diff=lfs merge=lfs -text
+notebooks/GeoSpatialFunctions.ipynb filter=lfs diff=lfs merge=lfs -text

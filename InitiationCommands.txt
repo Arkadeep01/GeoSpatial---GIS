@@ -1,0 +1,21 @@
+python -m venv .geovenv
+
+pip install geopandas -q
+
+pip install ipykernel -q
+
+pip install -U matplotlib -q
+
+pip install "folium>=0.12" mapclassify -q
+
+pip install leafmap -q
+
+pip install -U ipywidgets -q
+
+pip install lonboard palettable sidecar -q
+
+pip install pyarrow -q
+
+pip install duckdb -q
+
+pip install SQLAlchemy -q
